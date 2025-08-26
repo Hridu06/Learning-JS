@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+        }
+        .container {
+            max-width: 300px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>BMI Calculator</h2>
+        <form id="bmiForm">
+            <label for="height">Height (m):</label>
+            <input type="number" id="height" step="0.01" required>
+            <label for="weight">Weight (kg):</label>
+            <input type="number" id="weight" step="0.1" required>
+            <button type="button" onclick="calculateBMI()">Calculate BMI</button>
+        </form>
+        <h3 id="result"></h3>
+        <h4 id="bmiCategory"></h4>
+    </div>
+
+    <script>
+        function calculateBMI() {
+            let height = parseFloat(document.getElementById('height').value);
+            let weight = parseFloat(document.getElementById('weight').value);
+            if (height > 0 && weight > 0) {
+                let bmi = weight / (height * height);
+                document.getElementById('result').innerText = `Your BMI is: ${bmi.toFixed(2)}`;
+                
+                let category = '';
+                if (bmi < 18.5) {
+                    category = 'Underweight';
+                } else if (bmi >= 18.5 && bmi < 24.9) {
+                    category = 'Normal weight';
+                } else if (bmi >= 25 && bmi < 29.9) {
+                    category = 'Overweight';
+                } else {
+                    category = 'Obese';
+                }
+                
+                document.getElementById('bmiCategory').innerText = `Category: ${category}`;
+            } else {
+                document.getElementById('result').innerText = 'Please enter valid values!';
+                document.getElementById('bmiCategory').innerText = '';
+            }
+        }
+    </script>
+    <div id="weight-guid">
+        <h2>
+            BMI Weight Guide
+        </h2>
+        <p>Under Weight = Less then 18.6</p>
+        <p>Normal  Range = 18.6 to 24.9</p>
+        <p>Overweight = Greater than 24.9</p>
+    </div>
+</body>
+</html>
